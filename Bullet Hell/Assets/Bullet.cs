@@ -10,6 +10,8 @@ public class Bullet : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        //Destroy bullet after X amount of seconds.
+        Destroy(gameObject, 3);
 
         //Get the rigidbody component.
         rb = GetComponent<Rigidbody2D>();

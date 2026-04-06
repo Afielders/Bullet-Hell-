@@ -60,6 +60,12 @@ public class PlayerController : MonoBehaviour
         rb.MovePosition(rb.position + (direction * speed * Time.fixedDeltaTime));
     }
 
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        //Destroy the game object that was collided with.
+        Destroy(collision.gameObject);
+    }
+
     private void OnDrawGizmos()
     {
         //Draw the direction of the black line.
