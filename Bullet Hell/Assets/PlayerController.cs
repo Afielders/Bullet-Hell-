@@ -1,5 +1,5 @@
 using UnityEngine;
-using UnityEngine.UIElements;
+using System.Collections;
 
 public class PlayerController : MonoBehaviour
 {
@@ -10,11 +10,17 @@ public class PlayerController : MonoBehaviour
 
     public float speed = 5;
 
+    public int health = 10;
+
+    private Color player_color;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
 
+        //Store the color of the player.
+        player_color = GetComponent<SpriteRenderer>().color;
        
     }
 
@@ -62,8 +68,24 @@ public class PlayerController : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
+        //Make the player take damage.
+        health -= collision.GetComponent<Bullet>().damage;
+
+        //Turn the player red and then turn back to the player_color after a small time.
+        GetComponent<SpriteRenderer>().color = Color.red;
+        StartCoroutine(ColorNormal());
+
         //Destroy the game object that was collided with.
         Destroy(collision.gameObject);
+    }
+
+    IEnumerator ColorNormal()
+    {
+        //Wait 0.25 seconds.
+        yield return new WaitForSeconds(0.25f);
+
+        //Change back to the original color.
+        GetComponent<SpriteRenderer>().color = player_color;
     }
 
     private void OnDrawGizmos()

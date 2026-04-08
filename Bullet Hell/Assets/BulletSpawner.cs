@@ -7,6 +7,10 @@ public class BulletSpawner : MonoBehaviour
     public GameObject bullet;
     private float spawn_timer = 1f;
 
+    public int max_bulets_at_a_time = 5;
+    public float min_spawn_time = 0.25f;
+    public float max_spawn_time = 1f;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -20,8 +24,17 @@ public class BulletSpawner : MonoBehaviour
         spawn_timer -= Time.deltaTime;
         if(spawn_timer <= 0)
         {
-            spawn_timer = 1;
-            SpawnBullet();
+            //Set the spawn timer to a time between min and max spawn time,
+            spawn_timer = Random.Range(min_spawn_time, max_spawn_time);
+
+            //Pick a nimber of bullets to spawn.
+            int bullets_to_spawn = Random.Range(1, max_bulets_at_a_time + 1);
+
+            //Use a for loop to create the chosen number of bullets.
+            for(int i = 0; i < bullets_to_spawn; i++)
+            {
+                SpawnBullet();
+            }
         }
     }
     private void SpawnBullet()
